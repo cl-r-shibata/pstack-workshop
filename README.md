@@ -1,6 +1,6 @@
 # pstack ワークショップ
 
-AI が書くコードを「信頼できるコード」にするための考え方を、[pstack](https://github.com/cursor/plugins/tree/main/pstack) を題材に 50 分で体験する。
+AI が書くコードを「信頼できるコード」にするための考え方を、[pstack](https://github.com/cursor/plugins/tree/eb55343ae3a4756eb49fee9367d1e870992414b4/pstack) を題材に 50 分で体験する。
 ゴールは、AI 時代のコーディングのマインドセット（メンタルモデル）を持ち帰ること。
 
 ## 進め方

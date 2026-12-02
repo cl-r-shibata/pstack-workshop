@@ -22,6 +22,8 @@ git switch -c demo/plain main   # 素の AI。03-demo.md の頼み方どおり�
 git switch -c demo/pstack main  # pstack。/pstack:poteto-mode を付けて頼む
 ```
 
+依頼文は [03-demo.md](03-demo.md) のものをそのまま使う。poteto-mode の Feature playbook は最後に PR を開く手順を持つので、依頼文の「push や PR 作成はしないで」は消さない。
+
 pstack 側の返答（どの原則が何の判断を変えたか）は `demo/pstack` の `slop-app/RUN_LOG.md` に貼っておく。当日はこれを見せる。
 
 ## main に仕込んである Slop

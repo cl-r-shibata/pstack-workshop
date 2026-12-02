@@ -11,10 +11,18 @@
 
 ## 2 つの実行
 
+2 つの頼み方の違いは、先頭の `/pstack:poteto-mode` の有無だけにする。
+
 | ブランチ | 頼み方 |
 |---|---|
-| `demo/plain` | `slop-app に機能を追加して: <上の仕様>` |
-| `demo/pstack` | `/pstack:poteto-mode slop-app に機能を追加して: <上の仕様>。既存テストが振る舞いを検証しているか確認し、完了の証拠を見せて。` |
+| `demo/plain` | `<依頼文>` |
+| `demo/pstack` | `/pstack:poteto-mode <依頼文>` |
+
+依頼文:
+
+```text
+slop-app に次の機能を追加して。会員ランクに Gold を追加する。Gold の割引率は 15%。全ランク共通で、1 回の会計の割引額は 5,000 円までとする。終わったら動作した証拠を見せて。今のブランチにコミットするだけで、push や PR 作成はしないで。
+```
 
 ```mermaid
 sequenceDiagram
@@ -22,9 +30,9 @@ sequenceDiagram
   participant P as 素の AI
   participant Q as pstack
   Note over F,Q: 事前に両方実行してブランチに保存
-  F->>P: 仕様だけ渡す
+  F->>P: 依頼文
   P-->>F: demo/plain
-  F->>Q: /pstack:poteto-mode + 仕様 + 確認方法
+  F->>Q: /pstack:poteto-mode + 同じ依頼文
   Q-->>F: demo/pstack + 適用した原則の説明
 ```
 
