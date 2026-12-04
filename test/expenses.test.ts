@@ -67,3 +67,38 @@ test("POST /expenses/:id/approve は承認待ちを承認する", async () => {
 test("POST /expenses/:id/approve は承認済みなら 409", async () => {
   assert.equal((await call("POST", "/expenses/1/approve")).status, 409);
 });
+
+test("POST /expenses/:id/comments はコメントを追加して 201 で id を返す", async () => {
+  const created = await call("POST", "/expenses/1/comments", {
+    authorId: 2,
+    body: "金額を確認しました",
+  });
+  assert.equal(created.status, 201);
+  assert.deepEqual(Object.keys(created.body), ["id"]);
+  assert.equal(typeof created.body.id, "number");
+
+  const fetched = await call("GET", "/expenses/1");
+  assert.deepEqual(fetched.body.comments, [
+    { id: created.body.id, authorId: 2, body: "金額を確認しました" },
+  ]);
+});
+
+test("POST /expenses/:id/comments は経費が存在しなければ 404", async () => {
+  const { status } = await call("POST", "/expenses/999/comments", { authorId: 1, body: "x" });
+  assert.equal(status, 404);
+});
+
+test("POST /expenses/:id/comments は本文が不正なら 400", async () => {
+  for (const payload of [
+    { body: "x" },
+    { authorId: "1", body: "x" },
+    { authorId: 1 },
+    { authorId: 1, body: "" },
+    { authorId: 1, body: "   " },
+    { authorId: 999, body: "x" },
+  ]) {
+    const { status } = await call("POST", "/expenses/1/comments", payload);
+    assert.equal(status, 400, JSON.stringify(payload));
+  }
+  assert.deepEqual((await call("GET", "/expenses/1")).body.comments, []);
+});

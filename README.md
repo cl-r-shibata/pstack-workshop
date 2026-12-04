@@ -18,6 +18,7 @@ npm run check    # 型チェック、lint、テスト
 | POST | /expenses | 経費を作成 |
 | GET | /expenses/:id | 経費の詳細とコメント |
 | POST | /expenses/:id/approve | 経費を承認 |
+| POST | /expenses/:id/comments | 経費にコメントを追加 |
 | GET | /reports/monthly?month=YYYY-MM | 承認済み経費の月次集計 |
 | GET | /users | ユーザーの一覧 |
 
