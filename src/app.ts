@@ -3,6 +3,7 @@ import { listExpenses } from "./handlers/expenses-list.ts";
 import { getExpense } from "./handlers/expenses-detail.ts";
 import { createExpense } from "./handlers/expenses-create.ts";
 import { approveExpense } from "./handlers/expenses-approve.ts";
+import { createExpenseComment } from "./handlers/expenses-comment-create.ts";
 import { monthlyReport } from "./handlers/reports-monthly.ts";
 import { listUsers } from "./handlers/users-list.ts";
 
@@ -14,6 +15,7 @@ const routes: [method: string, pattern: RegExp, handler: Handler][] = [
   ["POST", /^\/expenses$/, createExpense],
   ["GET", /^\/expenses\/(?<id>\d+)$/, getExpense],
   ["POST", /^\/expenses\/(?<id>\d+)\/approve$/, approveExpense],
+  ["POST", /^\/expenses\/(?<id>\d+)\/comments$/, createExpenseComment],
   ["GET", /^\/reports\/monthly$/, monthlyReport],
   ["GET", /^\/users$/, listUsers],
 ];
